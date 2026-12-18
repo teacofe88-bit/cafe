@@ -7,14 +7,22 @@ import { Admin } from "./src/modules/admin/admin.entity";
 import { Category } from "./src/modules/category/category.entity";
 import { Transaction } from "./src/modules/transaction/transaction.entity";
 
+const databaseUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+
+if (process.env.VERCEL && !databaseUrl && !process.env.DB_HOST) {
+  throw new Error(
+    "Missing DATABASE_URL (or POSTGRES_URL) environment variable in Vercel."
+  );
+}
+
 const useSsl =
   process.env.DB_SSL === "true" ||
-  (Boolean(process.env.DATABASE_URL) && process.env.DB_SSL !== "false");
+  (Boolean(databaseUrl) && process.env.DB_SSL !== "false");
 
 export const AppDataSource = new DataSource({
   type: "postgres",
-  ...(process.env.DATABASE_URL
-    ? { url: process.env.DATABASE_URL }
+  ...(databaseUrl
+    ? { url: databaseUrl }
     : {
         host: process.env.DB_HOST || "localhost",
         port: Number(process.env.DB_PORT) || 5432,
