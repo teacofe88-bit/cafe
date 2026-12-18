@@ -18,7 +18,7 @@ async function seed() {
       const adminData = {
         name: "Naveen kumar",
         phone: phone,
-        password: "12345678",
+        password: "Naveen@1411",
       };
 
       const admin: any = await createAdmin(adminData);
