@@ -42,3 +42,12 @@ export const updateStatus = async (req: Request, res: Response) => {
     res.status(400).json({ message: e.message });
   }
 };
+
+export const dashboard = async (_req: Request, res: Response) => {
+  try {
+    const stats = await service.getDashboardStats();
+    res.json(stats);
+  } catch (e: any) {
+    res.status(400).json({ message: e.message });
+  }
+};
